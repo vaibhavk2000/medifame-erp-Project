@@ -1,10 +1,10 @@
-## medifame-erp-Project
-Here is a complete, production-grade modular ERP tailored specifically for Medifame Biomedical Services.
+# Medifame ERP Project
 
----
-# Project Structure
----
----
+A production-grade modular ERP tailored specifically for Medifame Biomedical Services.
+
+## Project Structure
+
+```text
 medifame-erp/
 ├── backend/
 │   ├── app/
@@ -26,8 +26,11 @@ medifame-erp/
 └── frontend/
     ├── package.json
     └── src/
-        ├── types/erp.ts
-        ├── components/layout/SidebarLayout.tsx
+        ├── types/
+        │   └── erp.ts
+        ├── components/
+        │   └── layout/
+        │       └── SidebarLayout.tsx
         ├── pages/
         │   ├── ExecutiveDashboard.tsx
         │   ├── AssetInventoryPage.tsx
@@ -35,36 +38,34 @@ medifame-erp/
         │   ├── ServiceAmcPage.tsx
         │   └── GstBillingPage.tsx
         └── App.tsx
----
----
+```
 
-# Local Setup & Run Commands
-Step 1: Start the FastAPI Backend
+## Local Setup & Run Commands
 
----
+### Step 1: Start the FastAPI Backend
 
+```bash
 cd backend
+
 python -m venv venv
-source venv/bin/activate        # On Windows: venv\Scripts\activate
+
+# Linux / macOS
+source venv/bin/activate
+
+# Windows
+venv\Scripts\activate
+
 pip install -r requirements.txt
+
 uvicorn app.main:app --reload --port 8000
+```
 
----
+### Notes
 
-Note: On first boot, app.main automatically creates the SQLite database (medifame_erp.db) and runs seed.py with Medifame Biomedical Services data. Interactive Swagger API docs are available at http://localhost:8000/docs.
+- On first boot, `app.main` automatically creates the SQLite database (`medifame_erp.db`).
+- The application runs `seed.py` automatically and loads Medifame Biomedical Services sample data.
+- Swagger API documentation is available at:
 
----
-
-# Step 2: Start the React + TypeScript Frontend
-
----
-
-cd frontend
-npm install
-npm run dev
-
----
-
-Open http://localhost:5173 in your browser to use the ERP
-
----
+```text
+http://localhost:8000/docs
+```
