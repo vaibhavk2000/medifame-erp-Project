@@ -4,7 +4,7 @@ Here is a complete, production-grade modular ERP tailored specifically for Medif
 ---
 # Project Structure
 ---
-
+---
 medifame-erp/
 ├── backend/
 │   ├── app/
@@ -35,7 +35,7 @@ medifame-erp/
         │   ├── ServiceAmcPage.tsx
         │   └── GstBillingPage.tsx
         └── App.tsx
-
+---
 ---
 
 # Local Setup & Run Commands
