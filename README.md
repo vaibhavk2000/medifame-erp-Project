@@ -44,6 +44,8 @@ medifame-erp/
     ├── Dockerfile
     ├── nginx.conf
     ├── package.json
+    ├── tsconfig.json
+    ├── index.html
     └── src/
         ├── types/
         │   └── erp.ts
@@ -56,6 +58,8 @@ medifame-erp/
         │   ├── RentalDispatchPage.tsx
         │   ├── ServiceAmcPage.tsx
         │   └── GstBillingPage.tsx
+        ├── main.tsx
+        ├── index.css
         └── App.tsx
 
 ```
