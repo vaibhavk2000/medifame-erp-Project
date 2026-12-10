@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medifame_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medifame_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-MedifameDbPass2026}
+      POSTGRES_DB: ${POSTGRES_DB:-medifame_erp}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medifame_admin} -d ${POSTGRES_DB:-medifame_erp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - medifame_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medifame_fastapi
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medifame_admin}:${POSTGRES_PASSWORD:-MedifameDbPass2026}@db:5432/${POSTGRES_DB:-medifame_erp}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-CHANGE_ME_MEDIFAME_PROD_SECRET_2026}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    networks:
+      - medifame_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: medifame_react
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    networks:
+      - medifame_net
+
+volumes:
+  pgdata:
+
+networks:
+  medifame_net:
+    driver: bridge
